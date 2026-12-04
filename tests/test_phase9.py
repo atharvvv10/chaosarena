@@ -28,21 +28,24 @@ def test_all_final_docs_exist():
     assert sum(phase_test_counts) == 122, f"phase table does not sum to 122: {sum(phase_test_counts)}"
 
 
-def test_readme_leads_with_pitch_demo_and_honest_scope():
+def test_readme_leads_with_current_demo_and_links_to_evidence():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "resilience-gated ci/cd lab" in readme.lower()
-    assert "docs/screenshots/demo.gif" in readme
-    assert "docs/screenshots/demo.mp4" in readme
-    assert "Results at a glance" in readme
-    assert "Honest scope" in readme
-    assert "not PPO" in readme
-    assert "40 samples" in readme
-    assert "BUILD_NOTES.md" in readme
+    intro = readme.split("## Try it", 1)[0]
+    assert "/releases/latest/download/chaosarena.html" in intro
+    assert "/releases/latest/download/chaosarena-walkthrough.mp4" in intro
+    assert "docs/screenshots/portfolio-dashboard.webp" in intro
+    assert "docs/screenshots/portfolio-walkthrough.webp" in intro
+    for path in (
+        "docs/DEMO_TRANSCRIPT.md",
+        "docs/PAIRED_RECOVERY_VALIDATION.md",
+        "docs/NORMAL_SESSION_VALIDATION.md",
+        "docs/BUILD_NOTES.md",
+    ):
+        assert path in readme
+        assert (ROOT / path).is_file()
     assert "Current status:" not in readme
     assert "## Verify Phase 1" not in readme
     assert "- [ ] Phase" not in readme
-    for number in range(1, 10):
-        assert f"Phase {number}" in readme
 
 
 def test_verify_script_covers_every_cluster_free_check():
@@ -265,9 +268,10 @@ def test_docs_do_not_overclaim_gate_or_rl():
         "proves the gate can stop a bad release",
     ]:
         assert overclaim not in text
-    assert "not ppo" in readme.lower()
+    assert "tabular q-learning" in readme.lower()
+    assert "not ppo" in results.lower()
     assert "measurement artefact" in results.lower() or "measurement timing" in readme.lower()
-    assert "detects, diagnoses and requests a repair" in readme.lower()
+    assert "can request a repair through the controller" in readme.lower()
     assert "green on every push" not in readme.lower()
     assert "neither was measured" not in results.lower()
     assert "The rollback was performed by the experiment script" in results

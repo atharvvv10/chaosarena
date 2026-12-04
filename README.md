@@ -59,7 +59,7 @@ flowchart LR
 ```
 
 - **Fault experiments** use Chaos Mesh and are scoped to allowlisted services in the local `shop-test` namespace. The controller coordinates the run and records the outcome.
-- **Defender** observes Prometheus metrics. The default detector combines Isolation Forest with bounded deviation from baseline. In an active run it can request a recovery action through the controller.
+- **Defender** observes Prometheus metrics. The default detector combines Isolation Forest with bounded deviation from baseline. In an active run it diagnoses service symptoms and can request a repair through the controller.
 - **Release gate** requires a passing score, fault detection, confirmed recovery, clean removal of the fault, and error-free fault injection. An optional time limit adds a recovery deadline.
 - **Dashboard and CI** use the same decision rules. The dashboard lets you inspect the timeline and download evidence. GitHub Actions runs the tests, UI build, and evidence checks without a cluster. [Dashboard guide](docs/DASHBOARD.md) · [CI workflow](.github/workflows/ci.yml)
 
@@ -74,7 +74,7 @@ flowchart LR
 | Seeded detector benchmark | The default combined detector detected **76.2%** of 160 synthetic fault signatures and raised **0 false alarms** across 40 normal samples. | [Benchmark artifact](ml/defender_benchmark.json) |
 | Seeded fault-policy simulator | Tabular Q-learning reduced the mean resilience score to **70.0** versus **83.1** for a random policy across 200 episodes. | [Simulator benchmark](ml/rl_benchmark.json) |
 
-The paired pilot covers one fault scenario at one workload setting. The holdout windows within each session can be correlated. The reports describe the controls and the limits of each measurement.
+The paired pilot covers one fault scenario at one workload setting. The holdout windows within each session can be correlated. Earlier live evaluations also recorded a false negative on a latency fault and detector drift after a Kind restart. [Live validation and limits](docs/V12_LIVE_VALIDATION.md)
 
 ## Optional AI reasoning
 
@@ -85,9 +85,15 @@ Groq can suggest an experiment for review and generate incident-report prose. Ge
 
 This earlier dashboard recording uses a mock API to show the opt-in notes flow.
 
-![Archived v1.2 dashboard demo showing the AI Reasoning panel](docs/screenshots/v12_ai_battle_demo.gif)
+![ChaosArena v1.2 AI battle walkthrough showing the AI Reasoning panel](docs/screenshots/v12_ai_battle_demo.gif)
 
 [Download the archived MP4](docs/screenshots/v12_ai_battle_demo.mp4)
+
+| Archive | Media |
+| --- | --- |
+| v1.2 AI battle | [Checkbox](docs/screenshots/v12_ai_battle_checkbox.png) · [Form](docs/screenshots/v12_ai_battle_form.png) · [Reasoning](docs/screenshots/v12_ai_battle_reasoning.png) · [Dashboard](docs/screenshots/v12_ai_battle_dashboard.png) |
+| Earlier v1.2 dashboard | [GIF](docs/screenshots/v12_demo.gif) · [MP4](docs/screenshots/v12_demo.mp4) · [Dashboard](docs/screenshots/v12_dashboard.png) · [AI panel](docs/screenshots/v12_ai_reasoning.png) |
+| Original dashboard | [GIF](docs/screenshots/demo.gif) · [MP4](docs/screenshots/demo.mp4) |
 
 </details>
 
