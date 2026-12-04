@@ -4,7 +4,7 @@
 
 **A resilience-gated CI/CD lab that treats a release like a fight.** A local attacker injects one of seven allowlisted Chaos Mesh faults into a `shop-test` namespace; an Isolation Forest defender detects, diagnoses and requests a repair; and a controller scores the whole exchange into a `PROMOTE`/`BLOCK` decision. It all runs on one laptop with Kind, Prometheus, Grafana and a React dashboard — no cloud account, paid CI minute or hosted database. The default path needs **no API key**; v1.2 can optionally use free Groq/Gemini keys for advisory reasoning and report prose. The repo ships the tests, saved battle evidence, free GitHub Actions workflow and a recorded demo, so you can see and verify the full loop rather than trust a diagram.
 
-[Download the standalone dashboard and walkthrough](https://github.com/atharvvv10/chaosarena/releases/tag/v1.3)
+[Download the standalone dashboard and walkthrough](https://github.com/atharvvv10/chaosarena/releases/latest)
 
 ![ChaosArena portfolio dashboard showing the overview and release metrics](docs/screenshots/portfolio-dashboard.webp)
 
