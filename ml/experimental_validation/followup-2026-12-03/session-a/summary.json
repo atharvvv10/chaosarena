@@ -1,0 +1,226 @@
+{
+  "generated_at": "2026-12-03T12:50:28+00:00",
+  "git_head": "a5d9f2e17626ab3d872b5d0c7f54dcda5bfdac76",
+  "trial_records": 4,
+  "holdout_records": 3,
+  "configurations": {
+    "defender-enabled": {
+      "attempted": 2,
+      "terminal": 2,
+      "status_counts": {
+        "completed": 1,
+        "error": 1
+      },
+      "detected": 1,
+      "detection_rate": 0.5,
+      "detection_seconds": {
+        "count": 1,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "range": 0.0,
+        "stdev": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "iqr": 0.0
+      },
+      "recovered": 0,
+      "recovery_rate_of_terminal": 0.0,
+      "recovery_rate_of_detected": 0.0,
+      "recovery_seconds": {
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "max": null,
+        "range": null,
+        "stdev": null,
+        "q1": null,
+        "q3": null,
+        "iqr": null
+      },
+      "defender_actions": 1,
+      "final_anomaly_score": {
+        "count": 1,
+        "mean": 0.91,
+        "median": 0.91,
+        "min": 0.91,
+        "max": 0.91,
+        "range": 0.0,
+        "stdev": 0.0,
+        "q1": 0.91,
+        "q3": 0.91,
+        "iqr": 0.0
+      },
+      "gate_verdicts": {
+        "BLOCK": 1
+      }
+    },
+    "observe-only": {
+      "attempted": 2,
+      "terminal": 2,
+      "status_counts": {
+        "error": 2
+      },
+      "detected": 0,
+      "detection_rate": 0.0,
+      "detection_seconds": {
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "max": null,
+        "range": null,
+        "stdev": null,
+        "q1": null,
+        "q3": null,
+        "iqr": null
+      },
+      "recovered": 0,
+      "recovery_rate_of_terminal": 0.0,
+      "recovery_rate_of_detected": null,
+      "recovery_seconds": {
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "max": null,
+        "range": null,
+        "stdev": null,
+        "q1": null,
+        "q3": null,
+        "iqr": null
+      },
+      "defender_actions": 0,
+      "final_anomaly_score": {
+        "count": 0,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "max": null,
+        "range": null,
+        "stdev": null,
+        "q1": null,
+        "q3": null,
+        "iqr": null
+      },
+      "gate_verdicts": {}
+    }
+  },
+  "paired_recovery_delta_seconds": {
+    "definition": "observe-only recovery minus defender-enabled recovery; positive means Defender-enabled recovered sooner",
+    "count": 0,
+    "mean": null,
+    "median": null,
+    "min": null,
+    "max": null,
+    "range": null,
+    "stdev": null,
+    "q1": null,
+    "q3": null,
+    "iqr": null,
+    "positive_pairs": 0,
+    "negative_pairs": 0,
+    "tie_pairs": 0,
+    "sign_test_all_pairs": {
+      "label": "primary (all paired trials)",
+      "positive": 0,
+      "negative": 0,
+      "ties_excluded": 0,
+      "n": 0,
+      "two_sided_p": null
+    },
+    "sign_test_acted_subgroup_post_hoc": {
+      "label": "exploratory post-hoc (pairs where the Defender acted)",
+      "definition": "conditioning on action after the fact biases this subgroup; report only beside the primary test",
+      "positive": 0,
+      "negative": 0,
+      "ties_excluded": 0,
+      "n": 0,
+      "two_sided_p": null
+    }
+  },
+  "attack_window_observations": {
+    "definition": "secondary metrics during the attack; unavailable in the first v1.1 run, enabled in the harness for future runs",
+    "trials_with_poll_series": 0,
+    "anomaly_active_seconds": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "min": null,
+      "max": null,
+      "range": null,
+      "stdev": null,
+      "q1": null,
+      "q3": null,
+      "iqr": null
+    },
+    "first_normal_after_detection_seconds": {
+      "count": 0,
+      "mean": null,
+      "median": null,
+      "min": null,
+      "max": null,
+      "range": null,
+      "stdev": null,
+      "q1": null,
+      "q3": null,
+      "iqr": null
+    }
+  },
+  "holdout_normal": {
+    "collected": 3,
+    "valid": 3,
+    "false_positives": 2,
+    "false_positive_rate": 0.666667,
+    "one_sided_95_upper_bound": 0.631597,
+    "independence_caveat": "Windows within a load session may be correlated. The binomial bound assumes independence and is optimistic.",
+    "score": {
+      "count": 3,
+      "mean": 0.92,
+      "median": 1.13,
+      "min": 0.46,
+      "max": 1.15,
+      "range": 0.69,
+      "stdev": 0.39,
+      "q1": 0.46,
+      "q3": 1.15,
+      "iqr": 0.69
+    },
+    "model_sha256": "8bc7a61c0f4c2a1354940a067737f962000c3d22d8af5e51103f14042cde5a5a",
+    "baseline_sha256": "184356a8f5a952f22f0f6f2ffe570cb29a960e73fbb3179ba5f1ae3dd00254c9"
+  },
+  "frozen_evidence": {
+    "before": {
+      "ml\\last_battle.json": "97941e915a5641f22f7e67b1fa8c64d6b36102fe12adc6ec5c538dbf407a190d",
+      "ml\\last_attack.json": "fd13492f623c8526f1b459ed155618ab9471308db7e5db851eadee28761d2e0a",
+      "ml\\gate_decisions.jsonl": "e5af4a0b2c4d8929b7fd528a20498b285812100f442b9bf7ddbdfc0ab113d9d5",
+      "ml\\defender_actions.jsonl": "37366483f8df48f4ba57d1b35b344e77d23d0e3f8a4f88e6ca0a6ac672bfdb6d",
+      "ml\\baseline.csv": "8efa128c543e6bb9d6005e4124e7c5295417c390f76851cbba5c15c5cfb6226c",
+      "ml\\defender_model.joblib": "12e92c681ab34658ce4420cd1f0bd62fc6b0b630ac00839667abd10c3e31033e",
+      "ml\\incident_report.md": "7e01f2ee01d20ec38dbf354d00f5bde612349106b5c7da1517f849d679586459",
+      "ml\\rl_benchmark.json": "56521d44fb3a8935085211e5f140c18514f105151d73ceb1cbcdd7d696bbea07",
+      "ml\\defender_benchmark.json": "55eeeb5f998c2e333105b9d2bd03bdbca8c7d3aa6260bd825e25a3241fc5c0ef",
+      "ml\\no_defender_baseline.json": "ddb5334e20d5f2f2b262ae05a4572e8414e38fca388ee32894128a5c72d75046",
+      "ml\\bad_release_experiment.json": "882064e4ec66fd1f627ea7a48922a8cee0d5185b7515ad649a5c5d2ddd39f1c6"
+    },
+    "after": {
+      "ml\\last_battle.json": "97941e915a5641f22f7e67b1fa8c64d6b36102fe12adc6ec5c538dbf407a190d",
+      "ml\\last_attack.json": "fd13492f623c8526f1b459ed155618ab9471308db7e5db851eadee28761d2e0a",
+      "ml\\gate_decisions.jsonl": "e5af4a0b2c4d8929b7fd528a20498b285812100f442b9bf7ddbdfc0ab113d9d5",
+      "ml\\defender_actions.jsonl": "37366483f8df48f4ba57d1b35b344e77d23d0e3f8a4f88e6ca0a6ac672bfdb6d",
+      "ml\\baseline.csv": "8efa128c543e6bb9d6005e4124e7c5295417c390f76851cbba5c15c5cfb6226c",
+      "ml\\defender_model.joblib": "12e92c681ab34658ce4420cd1f0bd62fc6b0b630ac00839667abd10c3e31033e",
+      "ml\\incident_report.md": "7e01f2ee01d20ec38dbf354d00f5bde612349106b5c7da1517f849d679586459",
+      "ml\\rl_benchmark.json": "56521d44fb3a8935085211e5f140c18514f105151d73ceb1cbcdd7d696bbea07",
+      "ml\\defender_benchmark.json": "55eeeb5f998c2e333105b9d2bd03bdbca8c7d3aa6260bd825e25a3241fc5c0ef",
+      "ml\\no_defender_baseline.json": "ddb5334e20d5f2f2b262ae05a4572e8414e38fca388ee32894128a5c72d75046",
+      "ml\\bad_release_experiment.json": "882064e4ec66fd1f627ea7a48922a8cee0d5185b7515ad649a5c5d2ddd39f1c6"
+    }
+  },
+  "source_files": {
+    "trials": "ml\\experimental_validation\\followup-2026-12-03\\session-a\\trials.jsonl",
+    "holdout": "ml\\experimental_validation\\followup-2026-12-03\\session-a\\holdout.jsonl"
+  }
+}

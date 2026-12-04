@@ -1,0 +1,83 @@
+[
+  {
+    "session": "holdout-a",
+    "sample": 1,
+    "timestamp": "2026-12-03T13:05:27+00:00",
+    "loadgen_pod": "loadgen-7f77c865b6-zm6jj",
+    "loadgen_uid": "3eae5cd8-9113-4f07-a1aa-8c4b355652d9",
+    "features": {
+      "cart-service_request_rate": 10.72,
+      "cart-service_error_rate": 0.0,
+      "cart-service_p95_latency": 0.004749999999999999,
+      "order-service_request_rate": 6.36,
+      "order-service_error_rate": 0.0,
+      "order-service_p95_latency": 0.2327173913043478,
+      "payment-service_request_rate": 6.359999999999999,
+      "payment-service_error_rate": 0.0,
+      "payment-service_p95_latency": 0.2003124999999999,
+      "product-service_request_rate": 15.200000000000005,
+      "product-service_error_rate": 0.0,
+      "product-service_p95_latency": 0.00475,
+      "user-service_request_rate": 16.04,
+      "user-service_error_rate": 0.0,
+      "user-service_p95_latency": 0.00475,
+      "loadgen_request_rate": 0.9999999999999999,
+      "loadgen_error_rate": 0.0,
+      "loadgen_p95_latency": 0.004947916666666667
+    }
+  },
+  {
+    "session": "holdout-a",
+    "sample": 2,
+    "timestamp": "2026-12-03T13:06:03+00:00",
+    "loadgen_pod": "loadgen-7f77c865b6-zm6jj",
+    "loadgen_uid": "3eae5cd8-9113-4f07-a1aa-8c4b355652d9",
+    "features": {
+      "cart-service_request_rate": 9.52,
+      "cart-service_error_rate": 0.0,
+      "cart-service_p95_latency": 0.00475,
+      "order-service_request_rate": 5.5600000000000005,
+      "order-service_error_rate": 0.0,
+      "order-service_p95_latency": 0.23855769230769233,
+      "payment-service_request_rate": 5.8,
+      "payment-service_error_rate": 0.0,
+      "payment-service_p95_latency": 0.195625,
+      "product-service_request_rate": 13.120000000000003,
+      "product-service_error_rate": 0.0,
+      "product-service_p95_latency": 0.0047645259938837925,
+      "user-service_request_rate": 15.318790545134584,
+      "user-service_error_rate": 0.0,
+      "user-service_p95_latency": 0.004762434043290156,
+      "loadgen_request_rate": 1.0,
+      "loadgen_error_rate": 0.0,
+      "loadgen_p95_latency": 0.00475
+    }
+  },
+  {
+    "session": "holdout-a",
+    "sample": 3,
+    "timestamp": "2026-12-03T13:06:40+00:00",
+    "loadgen_pod": "loadgen-7f77c865b6-zm6jj",
+    "loadgen_uid": "3eae5cd8-9113-4f07-a1aa-8c4b355652d9",
+    "features": {
+      "cart-service_request_rate": 10.879999999999999,
+      "cart-service_error_rate": 0.0,
+      "cart-service_p95_latency": 0.00475,
+      "order-service_request_rate": 6.44,
+      "order-service_error_rate": 0.08,
+      "order-service_p95_latency": 0.23224264705882353,
+      "payment-service_request_rate": 6.48,
+      "payment-service_error_rate": 0.08,
+      "payment-service_p95_latency": 0.18925000000000003,
+      "product-service_request_rate": 15.160000000000004,
+      "product-service_error_rate": 0.0,
+      "product-service_p95_latency": 0.00475,
+      "user-service_request_rate": 16.080000000000002,
+      "user-service_error_rate": 0.0,
+      "user-service_p95_latency": 0.00475,
+      "loadgen_request_rate": 0.9600000000000001,
+      "loadgen_error_rate": 0.0,
+      "loadgen_p95_latency": 0.00475
+    }
+  }
+]

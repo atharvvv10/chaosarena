@@ -1,0 +1,11 @@
+{
+  "name": "cpu-stress",
+  "manifest": "chaosarena-cpu-stress-f0fe14d3",
+  "target": "order-service",
+  "namespace": "shop-test",
+  "started_at": "2026-12-03T13:19:11+00:00",
+  "ended_at": "2026-12-03T13:20:13+00:00",
+  "cleanup_ok": true,
+  "error": null,
+  "ok": true
+}

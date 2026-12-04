@@ -1,0 +1,11 @@
+{
+  "session": "session-a",
+  "loadgen_pod": "loadgen-84bdbf6494-lfm85",
+  "loadgen_uid": "502219d2-b938-40d9-9610-c01472e032b4",
+  "started_at": "2026-12-03T12:43:31.9077052Z",
+  "kube_context": "kind-chaosarena",
+  "fault": "cpu-stress",
+  "target": "order-service",
+  "fault_seconds": 60,
+  "started_with": "defender-enabled"
+}

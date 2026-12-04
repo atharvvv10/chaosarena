@@ -1,0 +1,148 @@
+{
+  "context": "kind-chaosarena",
+  "namespace": "shop-test",
+  "replicas": {
+    "cart-service": 2,
+    "loadgen": 1,
+    "order-service": 2,
+    "payment-service": 2,
+    "postgres": 1,
+    "product-service": 2,
+    "redis": 1,
+    "user-service": 2
+  },
+  "training_windows": 8,
+  "holdout_windows": 6,
+  "candidate_passed_pilot": true,
+  "models": {
+    "published": {
+      "threshold": 0.7396826299998847,
+      "alerts": 6,
+      "windows": 6,
+      "scores": [
+        {
+          "session": "holdout-a",
+          "sample": 1,
+          "score": 0.85081,
+          "alert": true
+        },
+        {
+          "session": "holdout-a",
+          "sample": 2,
+          "score": 0.81441,
+          "alert": true
+        },
+        {
+          "session": "holdout-a",
+          "sample": 3,
+          "score": 0.841102,
+          "alert": true
+        },
+        {
+          "session": "holdout-b",
+          "sample": 1,
+          "score": 0.790569,
+          "alert": true
+        },
+        {
+          "session": "holdout-b",
+          "sample": 2,
+          "score": 0.825378,
+          "alert": true
+        },
+        {
+          "session": "holdout-b",
+          "sample": 3,
+          "score": 0.853093,
+          "alert": true
+        }
+      ]
+    },
+    "single-session": {
+      "threshold": 0.8024030696277055,
+      "alerts": 6,
+      "windows": 6,
+      "scores": [
+        {
+          "session": "holdout-a",
+          "sample": 1,
+          "score": 1.182912,
+          "alert": true
+        },
+        {
+          "session": "holdout-a",
+          "sample": 2,
+          "score": 1.180156,
+          "alert": true
+        },
+        {
+          "session": "holdout-a",
+          "sample": 3,
+          "score": 1.182912,
+          "alert": true
+        },
+        {
+          "session": "holdout-b",
+          "sample": 1,
+          "score": 1.182912,
+          "alert": true
+        },
+        {
+          "session": "holdout-b",
+          "sample": 2,
+          "score": 1.182912,
+          "alert": true
+        },
+        {
+          "session": "holdout-b",
+          "sample": 3,
+          "score": 1.182912,
+          "alert": true
+        }
+      ]
+    },
+    "multi-session": {
+      "threshold": 0.710978002986201,
+      "alerts": 0,
+      "windows": 6,
+      "scores": [
+        {
+          "session": "holdout-a",
+          "sample": 1,
+          "score": 0.476123,
+          "alert": false
+        },
+        {
+          "session": "holdout-a",
+          "sample": 2,
+          "score": 0.583182,
+          "alert": false
+        },
+        {
+          "session": "holdout-a",
+          "sample": 3,
+          "score": 0.559845,
+          "alert": false
+        },
+        {
+          "session": "holdout-b",
+          "sample": 1,
+          "score": 0.450136,
+          "alert": false
+        },
+        {
+          "session": "holdout-b",
+          "sample": 2,
+          "score": 0.567888,
+          "alert": false
+        },
+        {
+          "session": "holdout-b",
+          "sample": 3,
+          "score": 0.596628,
+          "alert": false
+        }
+      ]
+    }
+  }
+}
