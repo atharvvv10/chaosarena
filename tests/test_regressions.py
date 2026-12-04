@@ -553,12 +553,22 @@ def test_standalone_export_uses_fixed_archives_and_names_the_candidate(monkeypat
     monkeypatch.setattr(api, "LAST_BATTLE_FILE", tmp_path / "missing-live-battle.json")
     monkeypatch.setattr(api, "AI_RUNTIME_DIR", tmp_path / "missing-runtime")
     bundle = export()
-    assert bundle["responses"]["/evidence"]["last_battle"]["battle"]
+    assert export() == bundle
+    current = bundle["responses"]["/evidence"]["last_battle"]
+    assert current["battle"]["detection_seconds"] == 5.4
+    assert current["battle"]["recovery_seconds"] == 71.1
+    assert current["battle"]["duration_seconds"] == 60
+    assert current["decision"]["version"] == "paired-candidate-2026-12-03-defender-enabled-02"
+    assert current["decision"]["checks"]
+    assert current["decision"]["version"] in bundle["responses"]["/report/latest"]["text"]
+    ai_notes = bundle["responses"]["/ai/reasoning"]["recorded_run"]
+    assert ai_notes["evaluated_at"].startswith("2026-11-24")
+    assert ai_notes["recovered"] and ai_notes["final_score"] < ai_notes["threshold"]
     assert bundle["responses"]["/lab/status"]["ready"] is False
     decisions = bundle["responses"]["/gate/history"]["decisions"]
     assert sum(item.get("detector_profile") == "multi-session" for item in decisions) == 4
     assert all(bundle["details"][item["detail_id"]]["battle"] for item in decisions)
-    assert bundle["pairedTrials"].encode("utf-8") == api.PAIRED_RECOVERY_TRIALS_FILE.read_bytes()
+    assert bundle["pairedTrials"] == api.PAIRED_RECOVERY_TRIALS_FILE.read_text(encoding="utf-8")
 
 
 def test_experimental_summary_reports_trials_and_holdout(tmp_path):

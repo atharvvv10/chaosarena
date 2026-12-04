@@ -271,6 +271,18 @@ def _ai_reasoning_view(files: tuple[dict, dict, dict, str]) -> dict:
         "detection_seconds": summary.get("detection_seconds"),
         "recovery_seconds": summary.get("recovery_seconds"),
     }
+    defender_post = _view_llm_call(analysis)
+    archive = _read_evidence(DEEP_LIVE_DIR / "last_battle.json") if source == "saved-validation" else None
+    recorded = None
+    archive_decision = archive.get("decision") if archive else None
+    facts = archive.get("battle") if archive else None
+    if isinstance(facts, dict) and isinstance(archive_decision, dict) and summary.get("version") == archive_decision.get("version"):
+        recorded = {
+            "evaluated_at": archive_decision.get("evaluated_at"),
+            "recovered": facts.get("recovered"),
+            "final_score": facts.get("final_score"),
+            "threshold": facts.get("defender_threshold"),
+        }
     return {
         "available": bool(advisories or analysis or summary),
         "source": source,
@@ -279,10 +291,11 @@ def _ai_reasoning_view(files: tuple[dict, dict, dict, str]) -> dict:
             "Advisory only; the CLI allowlist and classical detector own the real loop."
         ),
         "battle": battle,
+        "recorded_run": recorded,
         "attacker": _view_llm_call(by_role.get("attacker_strategist")),
         "defender_preflight": _view_llm_call(by_role.get("defender_analyst")),
         "dqn": _view_llm_call(by_role.get("dqn_attacker")),
-        "defender_post": _view_llm_call(analysis),
+        "defender_post": defender_post,
         "report": {
             "backend": report.get("backend"),
             "chars": report.get("chars"),

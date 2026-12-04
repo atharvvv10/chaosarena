@@ -1,6 +1,7 @@
 # ChaosArena v1.2 — Deep AIML architecture
 
-> Released under tag `v1.2`. The tagged `v1.1` release and its evidence are unchanged.
+This document records the v1.2 implementation and its validation. See the
+[current AI Reasoning preview](../README.md#optional-ai-reasoning).
 
 ## The three AI layers
 
@@ -121,9 +122,8 @@ under `ml/deep/live/`:
   dashboard battle with **AI battle** enabled writes fresh advisory notes to
   `ml/deep/live/runtime/`, including the same two distinct Gemini roles, and
   that endpoint prefers the complete fresh set over the committed run.
-- Latest `v12_ai_battle_*` screenshots/GIF/MP4 show that panel and the checkbox;
-  the v1.1 media files are
-  preserved byte-identical.
+- The current [AI Reasoning walkthrough](screenshots/portfolio-ai-reasoning.mp4)
+  shows the archived provider notes beside the newer paired recovery study.
 
 Full record, including the first `network-latency` false negative and why the
 baseline was isolated: [V12_LIVE_VALIDATION.md](V12_LIVE_VALIDATION.md).

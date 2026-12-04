@@ -29,7 +29,10 @@ Run `npm run build:demo` from the dashboard folder after installing the
 dashboard and repository Python dependencies. Open
 `dist-demo/chaosarena.html` directly in a browser or share that file.
 It bundles the design and selected recorded evidence into one read-only
-page. Viewing it requires no server, Python, Docker, or internet access.
+page. The overview and report open on the latest December 3 paired trial.
+The AI Reasoning panel dates its saved provider notes and shows the measured
+outcome alongside the original advisory. Viewing it requires no server,
+Python, Docker, or internet access.
 
 ## What it shows
 

@@ -535,6 +535,7 @@ input::placeholder { color: var(--dim); }
   overflow-wrap: anywhere;
 }
 .metric-row:last-of-type { border-bottom: 0; }
+.metric-row dd { margin: 0; font-weight: 650; }
 .metric-group-label { margin: .2rem 0; color: var(--dim); font: .75rem/1.4 var(--mono); }
 .recovery-tracks { display: grid; }
 .detector-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1.5rem; }
@@ -542,6 +543,15 @@ input::placeholder { color: var(--dim); }
 .policy-state + .policy-state { margin-top: 1rem; }
 .rl-panel .policy-state .overline { color: var(--accent); }
 .ai-panel { border-top-color: #785441; }
+.ai-source-note { margin: 0 0 1rem; color: var(--muted); }
+.ai-source-note a { color: var(--accent); text-decoration: underline; }
+.ai-evidence-note {
+  margin: .9rem 0;
+  padding: .7rem .84rem;
+  border-left: 2px solid var(--green);
+  background: #192321;
+  font-size: .9rem;
+}
 .ai-rationale {
   margin: .9rem 0;
   padding: .7rem .84rem;

@@ -263,6 +263,10 @@ function Evidence({evidence,policy,loading}){
 }
 function AIReasoning({ai,loading}){
   const sourceLine=call=>`${show(call?.source,'offline')} · ${fmt(call?.latency_ms,' ms')}`;
+  const recorded = ai?.recorded_run;
+  const correction = ai?.defender_post?.category === 'resilience_failure'
+    && recorded?.recovered === true && hasNumber(recorded.final_score) && hasNumber(recorded.threshold)
+    && recorded.final_score <= recorded.threshold;
   return <div className="ai-grid">
     <Panel title="Attack idea" subtitle="GROQ ADVISORY" className="ai-panel"><div className="cardbody">
       {loading?<div className="state">Loading AI reasoning.</div>:!ai?.available?<div className="state">No live AI reasoning saved yet.</div>:<>
@@ -277,6 +281,7 @@ function AIReasoning({ai,loading}){
         <div className="metric-row"><span>Defender note</span><strong>{sourceLine(ai.defender_preflight)}</strong></div>
         <div className="metric-row"><span>Post-battle</span><strong>{sourceLine(ai.defender_post)}</strong></div>
         <div className="metric-row"><span>Finding</span><strong>{show(ai.defender_post?.category,'—')}</strong></div>
+        {correction && <p className="ai-evidence-note"><strong>Recorded outcome</strong> · Recovery confirmed. The Gemini note misread the threshold. The final anomaly score of {recorded.final_score} was within the {recorded.threshold} recovery threshold.</p>}
         <p className="ai-rationale">{show(ai.defender_post?.rationale,show(ai.defender_preflight?.rationale,'No explanation recorded.'))}</p>
         <p className="recovery-note">{show(ai.defender_post?.recommended_action,'')}</p>
       </>}
@@ -493,12 +498,20 @@ export default function App() {
       <Overview metrics={metrics} scenario={battle?.attack && battle?.target ? `${battle.attack} · ${battle.target}` : null} saved={!data.current} demo={demoMode} />
 
       <section className="section" id="battle">
-        <SectionHeading title="Battle workspace" description="Configure a fault and follow the evidence through the release gate.">
+        <SectionHeading title={demoMode ? 'Recorded experiment' : 'Battle workspace'} description={demoMode ? 'Review the test conditions and the evidence behind this release decision.' : 'Configure a fault and follow the evidence through the release gate.'}>
           {running ? 'Experiment running' : result?.decision?.version}
         </SectionHeading>
         <div className="section-stack">
           <div className="twocol">
-            <BattleForm form={form} setForm={setForm} onRun={run} running={running} labMode={labMode} />
+            {demoMode ? <Panel title="Trial settings" subtitle="SAVED EVIDENCE">
+              <dl className="cardbody">
+                <div className="metric-row"><dt>Detector</dt><dd>{DETECTOR_PROFILES[result?.decision?.detector_profile] ?? 'Not recorded'}</dd></div>
+                <div className="metric-row"><dt>Fault</dt><dd>{show(battle?.attack, 'Not recorded')}</dd></div>
+                <div className="metric-row"><dt>Target</dt><dd>{show(battle?.target, 'Not recorded')}</dd></div>
+                <div className="metric-row"><dt>Fault duration</dt><dd>{fmt(battle?.duration_seconds, ' s')}</dd></div>
+                <div className="metric-row"><dt>Recorded</dt><dd>{decisionTime(result?.decision?.evaluated_at) ?? 'Not recorded'}</dd></div>
+              </dl>
+            </Panel> : <BattleForm form={form} setForm={setForm} onRun={run} running={running} labMode={labMode} />}
             <Panel title="Battle timeline" subtitle={data.current ? 'Latest experiment' : 'Recorded experiment'} className="timeline-panel">
               <Timeline battle={battle} />
             </Panel>
@@ -528,8 +541,11 @@ export default function App() {
 
       <section className="section" id="aireasoning">
         <SectionHeading title="AI Reasoning" description="Provider notes, local policy suggestions, and incident analysis.">
-          {ai?.source === 'fresh-battle' ? 'Fresh battle notes' : ai?.available ? 'Recorded advisory notes' : undefined}
+          {ai?.source === 'fresh-battle' ? 'Fresh battle notes' : ai?.available ? 'Saved advisory notes' : undefined}
         </SectionHeading>
+        {ai?.recorded_run?.evaluated_at && <p className="ai-source-note">
+          Provider notes from the <time dateTime={ai.recorded_run.evaluated_at}>{decisionTime(ai.recorded_run.evaluated_at)}</time> validation run. See <a href="#evidence">Evidence</a> for the paired recovery study.
+        </p>}
         <AIReasoning ai={ai} loading={pending && !ai} />
       </section>
 

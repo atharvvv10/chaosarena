@@ -4,8 +4,8 @@
 -r services/order/requirements.txt
 -r services/payment/requirements.txt
 -r services/loadgen/requirements.txt
-pytest==8.3.4
-fakeredis==2.25.0
+pytest==9.2.0
+fakeredis==2.41.0
 scikit-learn==1.9.1
 joblib==1.6.0
-PyYAML==6.0.3
+PyYAML==6.0.4

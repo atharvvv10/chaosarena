@@ -7,7 +7,7 @@
 
 ChaosArena runs fault experiments against a sample shop, watches how the services recover, and produces a reproducible **PROMOTE** or **BLOCK** verdict. The dashboard shows the evidence behind each decision, from the first anomaly to verified cleanup.
 
-**[Download the offline dashboard](https://github.com/atharvvv10/chaosarena/releases/latest/download/chaosarena.html)** · **[Watch the 32-second walkthrough](https://github.com/atharvvv10/chaosarena/releases/latest/download/chaosarena-walkthrough.mp4)** · [Browse the release](https://github.com/atharvvv10/chaosarena/releases/latest)
+**[Download the offline dashboard](https://github.com/atharvvv10/chaosarena/releases/latest/download/chaosarena.html)** · **[Watch the dashboard walkthrough](https://github.com/atharvvv10/chaosarena/releases/latest/download/chaosarena-walkthrough.mp4)** · [Browse the release](https://github.com/atharvvv10/chaosarena/releases/latest)
 
 [![ChaosArena dashboard showing the release score, detection and recovery times, and cleanup status](docs/screenshots/portfolio-dashboard.webp)](https://github.com/atharvvv10/chaosarena/releases/latest/download/chaosarena-walkthrough.mp4)
 
@@ -35,7 +35,7 @@ In a separate healthy-traffic check, the candidate raised **0 alerts across 6 he
 
 ### Open the dashboard offline
 
-1. Download **[chaosarena.html](https://github.com/atharvvv10/chaosarena/releases/latest/download/chaosarena.html)** and open it in your browser. All you need is the downloaded file.
+1. Download **[chaosarena.html](https://github.com/atharvvv10/chaosarena/releases/latest/download/chaosarena.html)** and open it in your browser. The overview shows the second Defender-enabled trial from December 3, with **5.4 s** detection and **71.1 s** recovery.
 2. Open **Evidence** to compare the bad release with its rollback or inspect the paired recovery trials.
 3. Open **History**, choose a release, and read its gate reasoning and saved evidence.
 
@@ -80,7 +80,7 @@ The current dashboard shows advisory notes and report metadata alongside the rel
 
 ![Current ChaosArena AI Reasoning dashboard with recorded advisory notes, Defender findings, and report metadata](docs/screenshots/portfolio-ai-reasoning.webp)
 
-The preview replays a saved provider response. Gemini misread the anomaly threshold in that run. The final anomaly score of **0.766** was below the **0.8328** threshold, and the gate recorded recovery. The walkthrough continues to **Evidence** to show the latest paired trials. [Watch the walkthrough](docs/screenshots/portfolio-ai-reasoning.mp4) · [Saved run and provider notes](docs/V12_LIVE_VALIDATION.md)
+The AI panel dates the saved provider response and shows the gate's measured outcome beside it. In the November 24 run, Gemini misread the anomaly threshold. The final anomaly score of **0.766** was within the **0.8328** recovery threshold. [Watch the AI Reasoning walkthrough](docs/screenshots/portfolio-ai-reasoning.mp4) · [Saved run and provider notes](docs/V12_LIVE_VALIDATION.md)
 
 ## Develop or reproduce
 

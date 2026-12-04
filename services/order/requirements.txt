@@ -1,6 +1,6 @@
-fastapi==0.115.6
-uvicorn[standard]==0.34.0
-prometheus-client==0.21.1
-psycopg2-binary==2.9.10
-httpx==0.28.1
-pydantic==2.10.4
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
+prometheus-client==0.26.0
+psycopg2-binary==2.9.13
+httpx==0.29.0
+pydantic==2.14.4

@@ -49,7 +49,7 @@ Then the existing dev servers were used:
 
 ## Verified results
 
-- **130 tests passed at the Phase 9 snapshot**; v1.2 raised the suite to the current total in [RESULTS.md](RESULTS.md).
+- **130 tests passed at the Phase 9 snapshot**. See the [historical phase results](RESULTS.md).
 - `make verify` completes all cluster-free steps successfully.
 - React build: 17 modules, ≈227 kB JS / 71 kB gzip; no vulnerabilities.
 - Browser check: API online, headline battle shows `100 / grade A`, RL panel shows

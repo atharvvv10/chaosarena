@@ -5,15 +5,19 @@ ChaosArena without changing its architecture. It separates the **deterministic
 committed-state demo** from the **optional live Kind battle**. Use the committed
 state for the published numbers; use the live path to prove the loop really runs.
 
-For the shortest recruiter-friendly walkthrough, run
-`python scripts/technical_demo.py` (or `make technical-demo`). It replays the
+For the quickest walkthrough, open the [standalone dashboard](https://github.com/atharvvv10/chaosarena/releases/latest/download/chaosarena.html).
+The overview opens on the second Defender-enabled trial from the December 3
+study, with **5.4 s** detection, **71.1 s** recovery, and **PROMOTE**. See
+[paired results](PAIRED_RECOVERY_VALIDATION.md) and [detector validation](NORMAL_SESSION_VALIDATION.md).
+
+For a command-line replay, run `python scripts/technical_demo.py` (or
+`make technical-demo`). It replays the
 architecture, controlled fault, measured evidence, scoring and independent
 decision recomputation from recorded facts without touching a cluster. The
 generated transcript is
 [DEMO_TRANSCRIPT.md](DEMO_TRANSCRIPT.md).
 
-The audit results and the exact live artifacts from the most recent pass are in
-[DEMO_AUDIT.md](DEMO_AUDIT.md).
+The November 20 audit and its recorded artifacts are in [DEMO_AUDIT.md](DEMO_AUDIT.md).
 
 ## 1. Deterministic demo from committed evidence
 
@@ -35,7 +39,8 @@ npm ci
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173`. Expected observations:
+Open `http://127.0.0.1:5173`. A fresh checkout serves the original committed CI
+fixture through the local API. Expected observations for that fixture follow.
 
 - **Refresh dashboard** shows **Replay mode** when the API can serve saved evidence and **Lab ready** when Kind and Prometheus are available.
 - **Release gate** → `100`, grade `A`, `PROMOTE`, threshold `70`.

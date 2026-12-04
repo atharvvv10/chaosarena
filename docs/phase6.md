@@ -69,7 +69,7 @@ workflow**. No extra setup is needed.
 
 ## Results actually measured
 
-- **77 tests passed at the Phase 6 snapshot** (68 earlier + 9 new); the current total is in [RESULTS.md](RESULTS.md).
+- **77 tests passed at the Phase 6 snapshot** (68 earlier + 9 new). See the [historical phase results](RESULTS.md).
 - `ci.gate check` on the passing fixture → `PROMOTE`, score **100**, grade **A**.
 - `ci.gate check` on the failing fixture → `BLOCK`, score **0**, grade **F**,
   all six deductions present.

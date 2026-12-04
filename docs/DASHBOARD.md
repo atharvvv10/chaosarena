@@ -49,7 +49,8 @@ charts, no API keys and no external UI kits.
   15 s while the page is open, so starting the gate API later updates it without reload.
 - **Result toast** — confirms each battle's verdict and score without needing to scroll.
 - **Current AI Reasoning preview** shows the redesigned dashboard using saved
-  advisory notes from the standalone replay. [Screenshot](screenshots/portfolio-ai-reasoning.webp)
+  advisory notes from November 24. It shows the measured outcome alongside
+  Gemini's threshold interpretation. [Screenshot](screenshots/portfolio-ai-reasoning.webp)
   · [Walkthrough](screenshots/portfolio-ai-reasoning.mp4)
 
 ## New evidence API

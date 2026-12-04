@@ -30,7 +30,7 @@ if (!script || !styles || !page || entries.length !== 3 || script.imports.length
 
 const fontLicenses = await Promise.all(['space-grotesk', 'dm-sans'].map(async font => {
   const license = await readFile(new URL(`../src/assets/fonts/${font}-OFL.txt`, import.meta.url), 'utf8')
-  return `<!-- ${font} font license\n${license.trim()}\n-->`
+  return `<!-- ${font} font license\n${license.replace(/\r\n/g, '\n').trim()}\n-->`
 }))
 const html = String(page.source)
   .replace(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/, () =>
