@@ -66,7 +66,7 @@ python -m attacker.cli attack pod-kill --target order-service --duration 30
 Detection and remediation are owned by `defender.cli` and the classical
 Isolation Forest. DQN and the neural detector are local, seeded and CPU-only.
 
-## Why the baseline is separate
+## Detector drift after a restart
 
 After Docker/Kind restarted, the frozen v1.1 detector scored calm traffic as
 anomalous (`1.1144 > 0.7397`). Rather than modify v1.1 artifacts, a fresh
@@ -76,6 +76,10 @@ flagged it as such. The recorded final battle uses the DQN's top-ranked idea,
 `pod-kill@order-service`, and detects it in 15.8 s.
 
 ## Where to see it
+
+The saved Gemini note labels the result a resilience failure even though the
+final anomaly score of 0.766 was below the 0.8328 recovery threshold. The gate
+recorded recovery and issued `PROMOTE` from the measured evidence.
 
 - Website: **AI Reasoning** section in the dashboard
 - API: `GET /ai/reasoning`
@@ -108,6 +112,6 @@ cluster-free tests only and needs no keys.
 `network-latency` attempt failed: the v1.2 detector missed it and Gemini flagged
 the false negative. The recorded `pod-kill` fault self-heals, so the `53.1 s`
 recovery does **not** prove the Defender caused recovery. The v1.2 GIF/MP4 and
-PNGs are offline captures of the current UI made from committed evidence; they
+PNGs are offline captures of the v1.2 dashboard made from committed evidence; they
 do not show a new live battle. The original v1.1 `demo.gif`, `demo.mp4`,
 `dashboard.png` and `grafana.png` remain byte-identical and were not overwritten.

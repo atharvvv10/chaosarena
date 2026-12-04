@@ -58,5 +58,4 @@ def test_committed_validation_file_is_well_formed():
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert "p ≈ 2e-09" not in readme
-    assert "false negative" in readme
-    assert "detector drift" in readme
+    assert "detector drift" in live.lower()

@@ -36,6 +36,8 @@ def test_readme_leads_with_current_demo_and_links_to_evidence():
     assert "docs/screenshots/portfolio-dashboard.webp" in intro
     assert "docs/screenshots/portfolio-walkthrough.webp" in intro
     for path in (
+        "docs/screenshots/portfolio-ai-reasoning.webp",
+        "docs/screenshots/portfolio-ai-reasoning.mp4",
         "docs/DEMO_TRANSCRIPT.md",
         "docs/PAIRED_RECOVERY_VALIDATION.md",
         "docs/NORMAL_SESSION_VALIDATION.md",
@@ -43,6 +45,7 @@ def test_readme_leads_with_current_demo_and_links_to_evidence():
     ):
         assert path in readme
         assert (ROOT / path).is_file()
+    assert "docs/screenshots/v12_" not in readme
     assert "Current status:" not in readme
     assert "## Verify Phase 1" not in readme
     assert "- [ ] Phase" not in readme
@@ -268,7 +271,7 @@ def test_docs_do_not_overclaim_gate_or_rl():
         "proves the gate can stop a bad release",
     ]:
         assert overclaim not in text
-    assert "tabular q-learning" in readme.lower()
+    assert "tabular q-learning" in results.lower()
     assert "not ppo" in results.lower()
     assert "measurement artefact" in results.lower() or "measurement timing" in readme.lower()
     assert "can request a repair through the controller" in readme.lower()
@@ -292,14 +295,16 @@ def test_benchmark_evidence_files_exist_and_are_committed():
     assert "defender_forest_plus_deviation" in defender["detectors"]
 
 
-def test_readme_reports_detection_timing_and_comparisons():
+def test_readme_reports_current_recovery_with_historical_benchmarks_linked():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     results = (DOCS / "RESULTS.md").read_text(encoding="utf-8")
-    combined = (readme + "\n" + results).lower()
-    for label in ["detected in", "recovered in", "learned vs random", "detector comparison"]:
-        assert label in combined, f"missing result section: {label}"
-    assert "more damage than random" in combined.lower()
-    assert "false" in combined.lower() and "positive" in combined.lower()
+    summary_file = api.PAIRED_RECOVERY_TRIALS_FILE.with_name("summary.json")
+    deltas = json.loads(summary_file.read_text(encoding="utf-8"))["paired_recovery_delta_seconds"]
+    for observed_delta in (deltas["min"], deltas["max"]):
+        assert f"**{observed_delta:.1f} s**" in readme
+    assert "[Earlier experiments and benchmarks](docs/RESULTS.md)" in readme
+    for label in ("learned vs random", "detector comparison", "more damage than random"):
+        assert label in results.lower()
 
 
 def test_final_project_has_no_secret_or_paid_ui_markers():

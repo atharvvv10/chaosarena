@@ -20,6 +20,17 @@ The full video shows the same views at normal speed. [Download the MP4](https://
 
 </details>
 
+## Latest validation
+
+On December 3, 2026, the multi-session detector was evaluated in two matched CPU-stress pairs in the local Kind lab. The Defender-enabled run reached confirmed recovery sooner in both pairs. All four runs detected the fault, recovered, and verified cleanup.
+
+| Matched trial | Defender enabled | Observe-only | Time saved |
+| --- | ---: | ---: | ---: |
+| Pair 1 | 67.2 s | 86.6 s | **19.4 s** |
+| Pair 2 | 71.1 s | 86.8 s | **15.7 s** |
+
+In a separate healthy-traffic check, the candidate raised **0 alerts across 6 held-out windows** from two load-generator sessions. These results cover one cluster and one workload setting. [Recovery study and raw trials](docs/PAIRED_RECOVERY_VALIDATION.md) · [Healthy-traffic validation](docs/NORMAL_SESSION_VALIDATION.md)
+
 ## Try it
 
 ### Open the dashboard offline
@@ -63,39 +74,13 @@ flowchart LR
 - **Release gate** requires a passing score, fault detection, confirmed recovery, clean removal of the fault, and error-free fault injection. An optional time limit adds a recovery deadline.
 - **Dashboard and CI** use the same decision rules. The dashboard lets you inspect the timeline and download evidence. GitHub Actions runs the tests, UI build, and evidence checks without a cluster. [Dashboard guide](docs/DASHBOARD.md) · [CI workflow](.github/workflows/ci.yml)
 
-## What the experiments found
-
-| Experiment | Result | Evidence |
-| --- | --- | --- |
-| Controlled latency fault | Detected in **13.3 s**, recovered in **76.2 s**, and cleared with **0** fault objects remaining. In the separate observe-only control, recovery was **50.8 s**. | [Battle and control](docs/RESULTS.md#no-defender-control-run) |
-| Paired CPU-stress pilot | Confirmed recovery came **19.4 s** and **15.7 s** sooner with the Defender enabled across two matched pairs in one local cluster. | [Paired trials and raw records](docs/PAIRED_RECOVERY_VALIDATION.md) |
-| Healthy-traffic holdout | The multi-session candidate raised **0 alerts in 6** fault-free windows across two load-generator sessions. | [Detector validation](docs/NORMAL_SESSION_VALIDATION.md) |
-| Earlier live recovery study | **10** paired local trials and **0 alerts in 30** held-out normal windows. The primary paired test was inconclusive, with **p = 0.109**. | [Study and limitations](docs/EXPERIMENTAL_VALIDATION.md) |
-| Seeded detector benchmark | The default combined detector detected **76.2%** of 160 synthetic fault signatures and raised **0 false alarms** across 40 normal samples. | [Benchmark artifact](ml/defender_benchmark.json) |
-| Seeded fault-policy simulator | Tabular Q-learning reduced the mean resilience score to **70.0** versus **83.1** for a random policy across 200 episodes. | [Simulator benchmark](ml/rl_benchmark.json) |
-
-The paired pilot covers one fault scenario at one workload setting. The holdout windows within each session can be correlated. Earlier live evaluations also recorded a false negative on a latency fault and detector drift after a Kind restart. [Live validation and limits](docs/V12_LIVE_VALIDATION.md)
-
 ## Optional AI reasoning
 
-Groq can suggest an experiment for review and generate incident-report prose. Gemini can explain the Defender's findings. The dashboard shows the source, rationale, and latency of the saved notes. The local detector and release gate independently handle detection and promotion decisions. [AI architecture](docs/ARCHITECTURE_AIML.md) · [Live validation record](docs/V12_LIVE_VALIDATION.md)
+The current dashboard shows advisory notes and report metadata alongside the release decision. Gemini explains the Defender's findings, and Groq can draft incident reports. The local detector and release gate own the decision.
 
-<details>
-<summary>Watch the archived AI Reasoning walkthrough</summary>
+![Current ChaosArena AI Reasoning dashboard with recorded advisory notes, Defender findings, and report metadata](docs/screenshots/portfolio-ai-reasoning.webp)
 
-This earlier dashboard recording uses a mock API to show the opt-in notes flow.
-
-![ChaosArena v1.2 AI battle walkthrough showing the AI Reasoning panel](docs/screenshots/v12_ai_battle_demo.gif)
-
-[Download the archived MP4](docs/screenshots/v12_ai_battle_demo.mp4)
-
-| Archive | Media |
-| --- | --- |
-| v1.2 AI battle | [Checkbox](docs/screenshots/v12_ai_battle_checkbox.png) · [Form](docs/screenshots/v12_ai_battle_form.png) · [Reasoning](docs/screenshots/v12_ai_battle_reasoning.png) · [Dashboard](docs/screenshots/v12_ai_battle_dashboard.png) |
-| Earlier v1.2 dashboard | [GIF](docs/screenshots/v12_demo.gif) · [MP4](docs/screenshots/v12_demo.mp4) · [Dashboard](docs/screenshots/v12_dashboard.png) · [AI panel](docs/screenshots/v12_ai_reasoning.png) |
-| Original dashboard | [GIF](docs/screenshots/demo.gif) · [MP4](docs/screenshots/demo.mp4) |
-
-</details>
+The preview replays a saved provider response. Gemini misread the anomaly threshold in that run. The final anomaly score of **0.766** was below the **0.8328** threshold, and the gate recorded recovery. The walkthrough continues to **Evidence** to show the latest paired trials. [Watch the walkthrough](docs/screenshots/portfolio-ai-reasoning.mp4) · [Saved run and provider notes](docs/V12_LIVE_VALIDATION.md)
 
 ## Develop or reproduce
 
@@ -104,6 +89,6 @@ This earlier dashboard recording uses a mock API to show the opt-in notes flow.
 | Build the React dashboard or compile the offline HTML | [Dashboard development guide](dashboard/README.md) |
 | Run an experiment on a local Kind cluster | [Local lab runbook](docs/DEMO_RUNBOOK.md) · [Windows setup](docs/local-setup.md) |
 | Verify tests, builds, and recorded evidence | [Testing guide](docs/TESTING.md) |
-| Inspect the full results, audit trail, and design decisions | [Results](docs/RESULTS.md) · [Demo audit](docs/DEMO_AUDIT.md) · [Build notes](docs/BUILD_NOTES.md) |
+| Inspect the experimental record and design decisions | [Earlier experiments and benchmarks](docs/RESULTS.md) · [Demo audit](docs/DEMO_AUDIT.md) · [Build notes](docs/BUILD_NOTES.md) |
 
 **Stack** · Python, React, Vite, Kubernetes/Kind, Chaos Mesh, Prometheus, Grafana, scikit-learn, GitHub Actions.

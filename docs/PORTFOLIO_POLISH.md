@@ -1,4 +1,7 @@
-# Portfolio Polish — README, Media, Metadata and Claims
+# Historical portfolio changes
+
+This record describes the original v1.1 and v1.2 portfolio work. The current
+dashboard and walkthroughs are in the [project README](../README.md).
 
 This pass is about how the project is presented to a recruiter, not about new
 features. Everything here is local and free.
@@ -42,17 +45,17 @@ features. Everything here is local and free.
 | `docs/screenshots/v12_ai_reasoning.png` | Earlier v1.2 focused AI panel capture. |
 | `docs/screenshots/v12_demo.gif` | Earlier v1.2 walkthrough, offline evidence only. |
 | `docs/screenshots/v12_demo.mp4` | Earlier v1.2 walkthrough video, offline evidence only. |
-| `docs/screenshots/v12_ai_battle_checkbox.png` | **Latest:** focused AI battle checkbox, ticked. |
-| `docs/screenshots/v12_ai_battle_form.png` | **Latest:** battle form with AI battle enabled. |
-| `docs/screenshots/v12_ai_battle_reasoning.png` | **Latest:** AI Reasoning panel with fresh Groq/Gemini notes. |
-| `docs/screenshots/v12_ai_battle_dashboard.png` | **Latest:** full-page dashboard for the same mocked flow. |
-| `docs/screenshots/v12_ai_battle_demo.gif` | **Latest:** checkbox → fresh-notes walkthrough GIF. |
-| `docs/screenshots/v12_ai_battle_demo.mp4` | **Latest:** checkbox → fresh-notes walkthrough MP4. |
+| `docs/screenshots/v12_ai_battle_checkbox.png` | v1.2 AI battle checkbox. |
+| `docs/screenshots/v12_ai_battle_form.png` | v1.2 battle form with AI battle enabled. |
+| `docs/screenshots/v12_ai_battle_reasoning.png` | v1.2 AI Reasoning panel with mocked provider notes. |
+| `docs/screenshots/v12_ai_battle_dashboard.png` | v1.2 full-page dashboard for the same mocked flow. |
+| `docs/screenshots/v12_ai_battle_demo.gif` | v1.2 mocked advisory walkthrough GIF. |
+| `docs/screenshots/v12_ai_battle_demo.mp4` | v1.2 mocked advisory walkthrough MP4. |
 | `scripts/capture_demo.py` | Optional v1.1 regenerate script with live and `--offline` modes; not part of CI. |
 | `scripts/capture_v12_media.py` | Optional earlier v1.2 media script; writes only `v12_*` files; not part of CI. |
-| `scripts/capture_ai_battle_media.py` | Optional latest media script; mocks the gate API, writes only `v12_ai_battle_*` files; not part of CI. |
+| `scripts/capture_ai_battle_media.py` | Optional historical media script; mocks the gate API, writes only `v12_ai_battle_*` files; not part of CI. |
 | `tests/test_phase9.py` | Guards for v1.1 media assets and claim accuracy. |
-| `tests/test_ai_panel.py` | Guards for latest v1.2 media and byte-identical v1.1 assets. |
+| `tests/test_ai_panel.py` | Guards for archived v1.2 media and byte-identical v1.1 assets. |
 | `Makefile` | `demo-media`, `demo-media-offline`, `demo-media-v12` and `demo-media-ai-battle` targets. |
 | `.gitignore` | Ignore temporary v1.1, v1.2 and AI battle capture frames/video. |
 
@@ -69,7 +72,7 @@ features. Everything here is local and free.
 .\.venv\Scripts\python.exe scripts\capture_demo.py --offline  # v1.1 UI, committed evidence
 .\.venv\Scripts\python.exe scripts\capture_demo.py            # v1.1 live battle + Grafana; needs lab
 .\.venv\Scripts\python.exe scripts\capture_v12_media.py       # earlier v12_* assets; v1.1 untouched
-.\.venv\Scripts\python.exe scripts\capture_ai_battle_media.py # latest checkbox/fresh-notes assets; mocked API
+.\.venv\Scripts\python.exe scripts\capture_ai_battle_media.py # v1.2 checkbox/fresh-notes assets; mocked API
 
 # Secret audit over every commit
 $commits = git rev-list --all
@@ -103,7 +106,7 @@ nothing is mutated.
   Strict scans for Groq `gsk_[A-Za-z0-9]{20,}` and Gemini
   `AIza[0-9A-Za-z_-]{20,}` found **0 real key values**, so no extra rotation is
   needed from repository history.
-- Latest AI battle update: **179 tests** pass, the latest GitHub Actions run on
+- v1.2 AI battle update: **179 tests** pass, its GitHub Actions run on
   `main` is green, and a repeat secret scan found **0** strict Groq or Gemini
   key locations. The new tests cover fresh-note preference, `ai_enabled`
   transport, offline/no-key generation, missing `torch`, redaction and
@@ -129,7 +132,7 @@ nothing is mutated.
   live Kind run on 2026-11-20.
 - Earlier v1.2 media: `v12_demo.mp4`, `v12_demo.gif`, `v12_dashboard.png` and
   `v12_ai_reasoning.png` came from committed evidence; no live battle or LLM call.
-- Latest UI-flow media: `v12_ai_battle_checkbox.png`, `v12_ai_battle_form.png`,
+- v1.2 AI battle media: `v12_ai_battle_checkbox.png`, `v12_ai_battle_form.png`,
   `v12_ai_battle_reasoning.png`, `v12_ai_battle_dashboard.png`,
   `v12_ai_battle_demo.gif` and `v12_ai_battle_demo.mp4` show the opt-in checkbox
   and fresh notes. The browser mocks the gate API, so no lab, battle, keys or
@@ -193,7 +196,7 @@ keeping the free/local constraint and every existing claim exact:
 - v1.2 adds `GET /ai/reasoning` and an **AI Reasoning** panel. It prefers fresh
   notes from `ml/deep/live/runtime/` after an **AI battle** and otherwise shows the
   isolated committed Groq/Gemini/DQN record. Only allowlisted fields are returned;
-  no key values are exposed. The latest `v12_ai_battle_*` media shows this flow while
+  no key values are exposed. The archived `v12_ai_battle_*` media shows this flow while
   the four v1.1 assets stay byte-identical. See [V12_LIVE_VALIDATION.md](V12_LIVE_VALIDATION.md).
 - Details and verification commands: [DASHBOARD.md](DASHBOARD.md).
 

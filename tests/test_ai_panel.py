@@ -338,9 +338,9 @@ def test_v12_media_is_fresh_and_v11_media_is_preserved():
         assert path.exists(), f"missing {path}"
         assert path.stat().st_size > 10_000, f"asset looks empty: {path}"
 
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    archive = (ROOT / "docs" / "PORTFOLIO_POLISH.md").read_text(encoding="utf-8")
     for token in ("v12_demo.gif", "v12_demo.mp4", "v12_dashboard.png", "v12_ai_reasoning.png"):
-        assert token in readme
+        assert token in archive
 
     capture = (ROOT / "scripts" / "capture_v12_media.py").read_text(encoding="utf-8")
     assert 'SHOTS / "v12_dashboard.png"' in capture
@@ -366,15 +366,6 @@ def test_v12_ai_battle_media_shows_the_new_flow_without_overwriting_assets():
         assert path.exists(), f"missing {path}"
         minimum = 1_000 if name == "v12_ai_battle_checkbox.png" else 10_000
         assert path.stat().st_size > minimum, f"asset looks empty: {path}"
-
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    for token in (
-        "v12_ai_battle_demo.gif", "v12_ai_battle_demo.mp4",
-        "v12_ai_battle_form.png", "v12_ai_battle_checkbox.png",
-        "v12_ai_battle_reasoning.png", "v12_ai_battle_dashboard.png",
-    ):
-        assert token in readme
-    assert "![ChaosArena v1.2 AI battle walkthrough" in readme
 
     capture = (ROOT / "scripts" / "capture_ai_battle_media.py").read_text(encoding="utf-8")
     assert 'SHOTS / "v12_ai_battle_form.png"' in capture

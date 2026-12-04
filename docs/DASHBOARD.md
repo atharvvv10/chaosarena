@@ -48,11 +48,9 @@ charts, no API keys and no external UI kits.
   committed v1.2 validation evidence stays on screen. The panel also refreshes every
   15 s while the page is open, so starting the gate API later updates it without reload.
 - **Result toast** — confirms each battle's verdict and score without needing to scroll.
-- **Archived v1.2 media** — `v12_ai_battle_checkbox.png`, `v12_ai_battle_form.png`,
-  `v12_ai_battle_reasoning.png`,
-  `v12_ai_battle_dashboard.png`, `v12_ai_battle_demo.gif` and
-  `v12_ai_battle_demo.mp4` show the checkbox → fresh-notes flow. They were
-  captured with a mocked gate API, so no lab, live battle or keys were involved.
+- **Current AI Reasoning preview** shows the redesigned dashboard using saved
+  advisory notes from the standalone replay. [Screenshot](screenshots/portfolio-ai-reasoning.webp)
+  · [Walkthrough](screenshots/portfolio-ai-reasoning.mp4)
 
 ## New evidence API
 
@@ -97,12 +95,8 @@ committed v1.2 evidence in `ml/deep/live/`. It returns allowlisted fields only:
 | `defender_post` | `defender_analysis.json` | Gemini's reading of the real battle |
 | `report` / `battle` | `summary.json` | Report backend and recorded verdict |
 
-It returns `available: false` when those files are missing. No keys, endpoints,
-headers or client configuration are exposed. The latest
-`v12_ai_battle_demo.gif`, `v12_ai_battle_demo.mp4`, `v12_ai_battle_checkbox.png`,
-`v12_ai_battle_form.png`, `v12_ai_battle_reasoning.png` and
-`v12_ai_battle_dashboard.png` captures show the
-opt-in checkbox and fresh notes. See [V12_LIVE_VALIDATION.md](V12_LIVE_VALIDATION.md).
+It returns `available: false` when those files are missing. The response exposes
+only advisory output and recorded metadata. [Provider validation record](V12_LIVE_VALIDATION.md)
 
 ## Status semantics
 
